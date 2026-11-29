@@ -6,6 +6,7 @@ Reusable `SKILL.md`-based agent skills for Codex, GitHub Copilot, and compatible
 
 - `copilot-sdk`: Guidance for building production Node.js/TypeScript apps with GitHub Copilot SDK v1.0+ using official GA docs and installed SDK types.
 - `karpathy-coding-guardrails`: Behavioral guardrails for grounded decisions, minimal but complete changes, preservation of unrelated work, and evidence-backed verification.
+- `lead-engineering-team`: Lead-coordinated software work through clarification, planning, implementation, and independent review, with optional in-depth code analysis.
 - `openai-agents-js`: Guidance for building, reviewing, debugging, and documenting OpenAI Agents SDK JavaScript/TypeScript apps using `@openai/agents`.
 
 ## Install
@@ -27,6 +28,26 @@ Install every skill in this repository:
 ```bash
 ./scripts/install.sh --all
 ```
+
+## Lead engineering workflow
+
+Install the complete workflow into your Codex skills directory:
+
+```bash
+AGENT_SKILLS_HOME="$HOME/.codex/skills" ./scripts/install.sh lead-engineering-team
+```
+
+Invoke it with a software task and the stage you want to complete:
+
+```text
+Use $lead-engineering-team to implement this change.
+```
+
+The main conversation acts as Lead. Five roles handle clarification, planning, plan review, implementation, and independent code review. An optional Code Analyst investigates concrete design questions when needed or explicitly requested. Requests to first confirm understanding, only plan, or only review stop at that stage.
+
+The skill includes all six role definitions, general testing principles, and UI metadata. Installation copies them together without registering native agent roles or changing your agent configuration. If the environment does not expose a matching native role, Lead reads the bundled TOML and passes its complete `developer_instructions` to a general subagent. An environment with subagent support is required for independent review; the skill reports the limitation when that support is unavailable.
+
+The workflow and testing principles are a personal trial, not a shared team policy. Follow the current project's instructions and testing conventions.
 
 ## Validate
 

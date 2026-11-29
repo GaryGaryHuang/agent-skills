@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lead 工程協作"
+  short_description: "由 Lead 協調開發與獨立審查，必要時加入程式碼深度分析"
+  default_prompt: "使用 $lead-engineering-team，由 Lead 依我指定的階段完成開發任務，必要時委派 Code Analyst 深入分析。"
+policy:
+  allow_implicit_invocation: true
