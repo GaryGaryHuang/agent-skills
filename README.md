@@ -5,6 +5,7 @@ Reusable `SKILL.md`-based agent skills for Codex, GitHub Copilot, and compatible
 ## Skills
 
 - `copilot-sdk`: Guidance for building production Node.js/TypeScript apps with GitHub Copilot SDK v1.0+ using official GA docs and installed SDK types.
+- `grill-me`: Stress-test an idea, decision, or plan through rounds of questions and recommendations.
 - `karpathy-coding-guardrails`: Behavioral guardrails for grounded decisions, minimal but complete changes, preservation of unrelated work, and evidence-backed verification.
 - `lead-engineering-team`: Coordinate software work at the requested stage and delegate based on risk.
 - `openai-agents-js`: Guidance for building, reviewing, debugging, and documenting OpenAI Agents SDK JavaScript/TypeScript apps using `@openai/agents`.
@@ -28,6 +29,16 @@ Install every skill in this repository:
 ```bash
 ./scripts/install.sh --all
 ```
+
+## Grill Me
+
+Install the skill with `./scripts/install.sh grill-me`. In Codex, invoke it explicitly with a prompt like this one.
+
+```text
+Use $grill-me to interview me about my migration plan.
+```
+
+The interview ends when you confirm the summary. Implementation requires a separate request. See the [skill](skills/grill-me/SKILL.md) for the original source and [MIT license](skills/grill-me/LICENSE).
 
 ## Lead engineering workflow
 
